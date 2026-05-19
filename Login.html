@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f2f2f2;
+    }   
+    .login-container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        width: 300px;
+    }
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    input:focus {
+        border-color: #4CAF50;
+        outline: none;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+    }
+    .login-container form button[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .login-container form button[type="submit"]:hover {
+        background-color: #45a049;
+    }
+    p { text-align: center; font-size: 14px; }
+    #message {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 13px;
+        min-height: 20px;
+        font-weight: 600;
+    }
+    .signup-btn {
+        background-color: #007BFF !important; 
+        color: white;
+        border: none;
+        margin-top: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .signup-btn:hover { background-color: #0056b3 !important; }
+    @media (max-width: 400px) { .login-container { width: 90%; padding: 20px; } }
+</style>
+</head>
+<body>
+<div class="login-container">
+    <form action="/api/login" method="POST"> 
+        <label for="userEmail">Email:</label>
+        <input type="email" id="userEmail" name="username" placeholder="Enter Email" required autocomplete="username">
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter Password" required autocomplete="current-password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <button type="button" class="signup-btn" onclick="window.location.href='/signup'">Sign Up</button>
+    <div id="message"></div> 
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const messageDiv = document.getElementById('message');
+        
+        if (urlParams.has('error')) {
+            messageDiv.textContent = decodeURIComponent(urlParams.get('error').replace(/\+/g, ' '));
+            messageDiv.style.color = 'red';
+            history.replaceState(null, '', window.location.pathname);
+        } 
+        else if (urlParams.has('success')) { 
+            messageDiv.textContent = decodeURIComponent(urlParams.get('success').replace(/\+/g, ' '));
+            messageDiv.style.color = 'green';
+            history.replaceState(null, '', window.location.pathname);
+        }
+    });
+</script>
+</body>
+</html>

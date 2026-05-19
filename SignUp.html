@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f2f2;
+            margin: 0;
+        }
+        .signup-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #45a049; }
+        p { text-align: center; margin-top: 15px; }
+        .login-link { text-decoration: underline; color: rgb(58, 56, 56); cursor: pointer; }
+        .login-link:hover { color: blue; }
+        #message {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            min-height: 20px;
+            font-weight: 600;
+        }
+        @media (max-width: 400px) { .signup-container { width: 90%; padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <form action="/api/signup" method="POST">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="username" placeholder="Enter your email" required autocomplete="username">
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" required autocomplete="new-password">
+            
+            <label for="confirm_password">Confirm Password:</label>
+            <input type="password" id="confirm_password" name="confirm_password_client_only" placeholder="Confirm your password" required autocomplete="new-password">
+            
+            <button type="submit" id="submitButton">Sign Up</button>
+            <p>Already have an account? <a href="/" class="login-link">Login</a></p>
+            <div id="message"></div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.querySelector('.signup-container form');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+        const messageDiv = document.getElementById('message');
+
+        form.addEventListener('submit', function(event) {
+            messageDiv.textContent = '';
+            messageDiv.style.color = 'red';
+
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                event.preventDefault(); 
+                messageDiv.textContent = "Passwords do not match.";
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('error')) {
+                messageDiv.textContent = decodeURIComponent(urlParams.get('error').replace(/\+/g, ' '));
+                messageDiv.style.color = 'red';
+                history.replaceState(null, '', window.location.pathname);
+            }
+        });
+    </script>
+</body>
+</html>
